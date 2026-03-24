@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Arya R - Creative AI/ML portfolio">
+  <title>Arya R | Creative AI Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: "#05060A",
+            accent: "#7C3AED",
+            accent2: "#22D3EE",
+            card: "rgba(255,255,255,0.06)",
+            border: "rgba(255,255,255,0.10)"
+          },
+          boxShadow: {
+            glow: "0 0 44px rgba(124,58,237,0.22), 0 0 90px rgba(34,211,238,0.10)",
+            soft: "0 18px 50px rgba(0,0,0,0.45)"
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Inter", ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: #05060A;
+    }
+
+    .ai-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(1200px circle at 10% -10%, rgba(34,211,238,.10), transparent 55%),
+        radial-gradient(900px circle at 110% 10%, rgba(124,58,237,.14), transparent 50%),
+        radial-gradient(800px circle at 50% 120%, rgba(255,255,255,.06), transparent 55%);
+      overflow: hidden;
+    }
+
+    .ai-bg::before {
+      content: "";
+      position: absolute;
+      inset: -25%;
+      background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27900%27%20height%3D%27900%27%20viewBox%3D%270%200%20900%20900%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%2322d3ee%27%20stop-opacity%3D%270.9%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%237c3aed%27%20stop-opacity%3D%270.8%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27url(%23g)%27%20stroke-width%3D%272%27%20stroke-opacity%3D%270.18%27%3E%3Cpath%20d%3D%27M%200%20210%20H250%20L310%20300%20H460%20L520%20380%20H900%27/%3E%3Cpath%20d%3D%27M%200%20610%20H220%20L290%20520%20H450%20L530%20480%20H900%27/%3E%3Cpath%20d%3D%27M%20180%200%20V250%20L240%20310%20V900%27/%3E%3Cpath%20d%3D%27M%20650%200%20V220%20L560%20300%20V900%27/%3E%3C/g%3E%3Cg%20fill%3D%27%23ffffff%27%20fill-opacity%3D%270.07%27%3E%3Ccircle%20cx%3D%27270%27%20cy%3D%27310%27%20r%3D%275%27/%3E%3Ccircle%20cx%3D%27540%27%20cy%3D%27400%27%20r%3D%278%27/%3E%3Ccircle%20cx%3D%27310%27%20cy%3D%27530%27%20r%3D%277%27/%3E%3Ccircle%20cx%3D%27620%27%20cy%3D%27480%27%20r%3D%275%27/%3E%3C/g%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 900px 900px;
+      opacity: .85;
+      animation: drift 26s linear infinite;
+      filter: saturate(1.05);
+    }
+
+    .ai-bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 20% 10%, rgba(255,255,255,.06), transparent 55%),
+        radial-gradient(circle at 70% 40%, rgba(255,255,255,.05), transparent 60%),
+        repeating-linear-gradient(to right, rgba(255,255,255,.05) 1px, transparent 1px),
+        repeating-linear-gradient(to bottom, rgba(255,255,255,.04) 1px, transparent 1px);
+      background-size: auto, auto, 82px 82px, 82px 82px;
+      opacity: .35;
+      mask-image: radial-gradient(circle at 50% 18%, black 0%, transparent 72%);
+    }
+
+    @keyframes drift {
+      from { transform: translate3d(-2%, -1%, 0); }
+      to { transform: translate3d(2%, 1%, 0); }
+    }
+    .glass {
+      background: rgba(255,255,255, 0.06);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255, 0.10);
+      box-shadow: 0 18px 50px rgba(0,0,0,0.45);
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px) scale(.98);
+      transition: opacity .85s cubic-bezier(.22,.61,.36,1),
+        transform .85s cubic-bezier(.22,.61,.36,1),
+        filter .85s cubic-bezier(.22,.61,.36,1);
+      filter: blur(6px);
+    }
+    .reveal.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: blur(0);
+    }
+    .project-card {
+      transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease;
+    }
+    .project-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(34,211,238,.35);
+      box-shadow: 0 0 60px rgba(124,58,237,.16), 0 0 90px rgba(34,211,238,.10);
+    }
+    .timeline-dot {
+      animation: pulse 1.8s ease infinite;
+      box-shadow: 0 0 20px rgba(34,211,238,.30);
+    }
+    
+    /* Profile photo - no borders */
+    img[alt="Arya R profile photo"] {
+      border: none !important;
+      outline: none !important;
+      box-shadow: none !important;
+      background: transparent !important;
+      padding: 0 !important;
+      margin: 0 auto !important;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.25); opacity: .65; }
+    }
+    .photo-wrap {
+      /* Border removed */
+    }
+
+    .shine {
+      position: relative;
+      overflow: hidden;
+    }
+    .shine::after {
+      content: "";
+      position: absolute;
+      inset: -120% -20%;
+      background: linear-gradient(120deg, transparent 35%, rgba(255,255,255,.12) 50%, transparent 65%);
+      transform: translateX(-20%);
+      opacity: 0;
+      transition: opacity .45s ease;
+      animation: sweep 8s ease-in-out infinite;
+    }
+    @keyframes sweep {
+      0%, 35% { transform: translateX(-30%) rotate(12deg); opacity: 0; }
+      45%, 60% { transform: translateX(35%) rotate(12deg); opacity: .9; }
+      100% { transform: translateX(35%) rotate(12deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body class="text-slate-200 antialiased">
+  <div aria-hidden class="ai-bg"></div>
+  <nav class="sticky top-0 z-40 border-b border-white/10 bg-slate-950/70 backdrop-blur-xl">
+    <div class="mx-auto flex w-[92%] max-w-6xl items-center justify-between py-4">
+      <a href="#home" class="text-xs font-semibold tracking-[0.35em] text-white/90">ARYA R</a>
+      <div class="hidden gap-5 text-sm text-slate-300 md:flex">
+        <a class="hover:text-white" href="#about">About</a>
+        <a class="hover:text-white" href="#skills">Skills</a>
+        <a class="hover:text-white" href="#experience">Experience</a>
+        <a class="hover:text-white" href="#projects">Projects</a>
+        <a class="hover:text-white" href="#certifications">Certifications</a>
+        <a class="hover:text-white" href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <header id="home" class="relative z-10 mx-auto grid min-h-[90vh] w-[92%] max-w-6xl items-center gap-8 py-14 md:grid-cols-2">
+    <section class="reveal">
+      <p class="mb-3 text-xs tracking-[0.32em] text-white/65">AI / ML PORTFOLIO</p>
+      <h1 class="text-4xl font-bold leading-tight text-white md:text-6xl">
+        Arya R
+        <span class="mt-3 block bg-gradient-to-r from-white via-white/85 to-white/70 bg-clip-text text-2xl text-transparent md:text-3xl">
+          AI/ML Engineer | Data Analytics Specialist
+        </span>
+      </h1>
+      <p class="mt-5 max-w-xl text-lg text-slate-300">Building intelligent systems with AI, ML, and Data.</p>
+      <p id="dynamicText" class="mt-2 bg-gradient-to-r from-accent2 to-accent bg-clip-text text-transparent">Designing practical machine learning solutions</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="#projects" class="shine rounded-xl bg-white px-5 py-3 font-semibold text-slate-900 shadow-soft transition hover:-translate-y-1">View Projects</a>
+        <a href="#contact" class="rounded-xl border border-white/15 bg-white/5 px-5 py-3 text-white/85 transition hover:bg-white/10 hover:border-white/25">Contact Me</a>
+      </div>
+    </section>
+    <aside class="reveal">
+      <div class="photo-wrap mx-auto max-w-sm">
+        <img src="Gemini_Generated_Image_dx3lh4dx3lh4dx3l.png" alt="Arya R profile photo" class="w-full max-w-[320px] mx-auto rounded-3xl object-cover">
+      </div>
+    </aside>
+  </header>
+
+  <main class="relative z-10 mx-auto w-[92%] max-w-6xl pb-16">
+    <section id="about" class="reveal mb-16">
+      <h2 class="mb-6 text-3xl font-semibold text-white">About Me</h2>
+      <div class="grid gap-6 md:grid-cols-[300px_1fr] items-center">
+        <!-- Profile Photo -->
+        <div class="w-[280px] h-[280px] overflow-hidden rounded-3xl mx-auto">
+          <img src="Gemini_Generated_Image_dx3lh4dx3lh4dx3l.png" alt="Arya R profile photo" class="object-cover" style="width: 95%; height: max-content; max-width: 87%; --tw-scale-x: 1.5; --tw-scale-y: 1.5; --tw-rotate: 1deg; transform: scale(var(--tw-scale-x), var(--tw-scale-y)) rotate(var(--tw-rotate));">
+        </div>
+        <!-- About Content -->
+        <div class="glass rounded-2xl p-6">
+          <p class="text-slate-300">B.Voc in Business Process & Data Analytics (CUSAT).</p>
+          <p class="mt-2 text-slate-300">M.Sc Computer Science (Data Analytics) - Digital University of Kerala (2025-2027).</p>
+          <p class="mt-4 text-slate-300">Passionate AI/ML Engineer focused on building intelligent systems that solve real-world problems through machine learning, NLP, and data analytics.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="reveal mb-16">
+      <h2 class="mb-6 text-3xl font-semibold text-white">Projects</h2>
+      <div class="grid gap-4 md:grid-cols-2">
+        <article class="project-card glass rounded-2xl p-5"><h3 class="text-lg font-semibold text-white">AI Fraud Detection System</h3><p class="mt-2 text-sm text-slate-300">Anomaly-based fraud identification with explainable insights.</p></article>
+        <article class="project-card glass rounded-2xl p-5"><h3 class="text-lg font-semibold text-white">Sales Forecasting Model</h3><p class="mt-2 text-sm text-slate-300">Predictive demand modeling for data-driven planning.</p></article>
+        <article class="project-card glass rounded-2xl p-5"><h3 class="text-lg font-semibold text-white">Social Media Sentiment Analysis</h3><p class="mt-2 text-sm text-slate-300">NLP-based sentiment and trend mining from social data.</p></article>
+        <article class="project-card glass rounded-2xl p-5"><h3 class="text-lg font-semibold text-white">Custom Training Chatbot</h3><p class="mt-2 text-sm text-slate-300">Interactive knowledge assistant for organizational training.</p></article>
+        <article class="project-card glass rounded-2xl p-5"><h3 class="text-lg font-semibold text-white">AI Chatbot for Kerala Riders</h3><p class="mt-2 text-sm text-slate-300">Automated support assistant for rider workflows and queries.</p></article>
+        <article class="project-card glass rounded-2xl p-5"><h3 class="text-lg font-semibold text-white">ZARA - AI Ticket Resolution Chatbot</h3><p class="mt-2 text-sm text-slate-300">AI ticket triage and response automation for faster resolutions.</p></article>
+      </div>
+    </section>
+
+    <section id="experience" class="reveal mb-16">
+      <h2 class="mb-6 text-3xl font-semibold text-white">Experience</h2>
+      <div class="relative border-l border-mint/35 pl-6">
+        <article class="glass relative mb-5 rounded-xl p-4"><span class="timeline-dot absolute -left-[31px] top-6 h-3 w-3 rounded-full bg-mint"></span><h3 class="text-lg font-semibold text-white">ML Intern</h3><p class="text-slate-300">Grapes Innovative Solutions</p></article>
+        <article class="glass relative mb-5 rounded-xl p-4"><span class="timeline-dot absolute -left-[31px] top-6 h-3 w-3 rounded-full bg-neonblue"></span><h3 class="text-lg font-semibold text-white">Process Analyst Intern</h3><p class="text-slate-300">Careon Healthcare</p></article>
+        <article class="glass relative rounded-xl p-4"><span class="timeline-dot absolute -left-[31px] top-6 h-3 w-3 rounded-full bg-neonviolet"></span><h3 class="text-lg font-semibold text-white">Freelance AI Chatbot Developer</h3><p class="text-slate-300">Independent Projects</p></article>
+      </div>
+    </section>
+
+    <section id="contact" class="reveal">
+      <h2 class="mb-6 text-3xl font-semibold text-white">Contact</h2>
+      <div class="grid gap-4 md:grid-cols-2">
+        <article class="glass rounded-2xl p-5">
+          <p class="text-slate-300"><span class="text-slate-100">Phone:</span> 8089841490</p>
+          <p class="mt-2 text-slate-300"><span class="text-slate-100">Email:</span> aryaramani94@gmail.com</p>
+          <p class="mt-2 text-slate-300"><span class="text-slate-100">Location:</span> Kerala, India</p>
+        </article>
+        <form class="glass rounded-2xl p-5">
+          <input class="mb-3 w-full rounded-lg border border-white/10 bg-slate-900/50 p-3 text-sm text-slate-100 outline-none focus:border-mint/50" placeholder="Your Name">
+          <input class="mb-3 w-full rounded-lg border border-white/10 bg-slate-900/50 p-3 text-sm text-slate-100 outline-none focus:border-neonblue/50" placeholder="Your Email">
+          <textarea class="mb-3 h-28 w-full rounded-lg border border-white/10 bg-slate-900/50 p-3 text-sm text-slate-100 outline-none focus:border-neonviolet/50" placeholder="Message"></textarea>
+          <button type="button" class="rounded-lg bg-gradient-to-r from-mint to-neonblue px-4 py-2 text-sm font-semibold text-slate-900">Send Message</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="relative z-10 border-t border-white/10 py-6 text-center text-sm text-slate-400">
+    <div class="mx-auto flex w-[92%] max-w-6xl flex-col items-center justify-between gap-3 md:flex-row">
+      <p>© <span id="year"></span> Arya R. All rights reserved.</p>
+      <div class="flex gap-5">
+        <a href="#" class="hover:text-mint">GitHub</a>
+        <a href="#" class="hover:text-neonblue">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    const lines = [
+      "Designing practical machine learning solutions",
+      "Building data-first products with intelligence",
+      "Turning analytics into impactful decisions",
+      "Creating modern AI experiences"
+    ];
+    let idx = 0;
+    const dynamicText = document.getElementById("dynamicText");
+    setInterval(() => {
+      idx = (idx + 1) % lines.length;
+      if (dynamicText) dynamicText.textContent = lines[idx];
+    }, 2200);
+
+    // Subtle "Apple-like" parallax on hero photo
+    const photo = document.querySelector(".photo-wrap");
+    const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (photo && !reduce) {
+      window.addEventListener("mousemove", (e) => {
+        const x = (e.clientX / window.innerWidth - 0.5) * 6;
+        const y = (e.clientY / window.innerHeight - 0.5) * 6;
+        photo.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      });
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add("show");
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+  </script>
+</body>
+</html>
